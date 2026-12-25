@@ -16,27 +16,6 @@ A modern Android Unit Converter application built using Java and Android Studio.
 ✅ Fast and Accurate Calculations  
 ✅ User-Friendly Interface
 
----
-
-## 📱 Screenshots
-
-### Splash Screen
-![Splash Screen](screenshots/splash.png)
-
-### Home Screen
-![Home Screen](screenshots/home.png)
-
-### Unit Conversion Screen
-![Converter Screen](screenshots/converter.png)
-
-### Dark Mode
-![Dark Mode](screenshots/darkmode.png)
-
-### History Screen
-![History Screen](screenshots/history.png)
-
----
-
 ## 🛠️ Technologies Used
 
 - Java
