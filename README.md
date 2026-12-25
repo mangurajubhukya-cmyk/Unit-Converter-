@@ -3,8 +3,9 @@
 An offline-ready unit converter with a browser app and a native Android app. The website is installable on supported devices, and both apps perform conversions locally without accounts or a conversion API.
 
 ## Live website
+https://unitconvweb-fpw7cbyk.manus.space/
 
-**https://mangurajubhukya-cmyk.github.io/Unit-Converter-/**
+
 
 The site is a progressive web app: open it in a modern browser and use **Install app** (or your browser's install option) to add it to your home screen. After the first visit, conversion features work offline. Conversion history, theme preference and custom units are stored locally in your browser.
 
