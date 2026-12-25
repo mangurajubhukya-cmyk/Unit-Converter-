@@ -1,151 +1,40 @@
-# Unit Converter Android App (Java)
-A modern Android Unit Converter application built using Java and Android Studio. This app allows users to quickly convert values between different units such as Length, Weight, Temperature, Area, Volume, and more through a simple and user-friendly interface.
+# Unitwise — Unit Converter
 
----
+An offline-ready unit converter with a browser app and a native Android app. The website is installable on supported devices, and both apps perform conversions locally without accounts or a conversion API.
 
-## 🚀 Features
+## Live website
 
-✅ Length Conversion  
-✅ Weight Conversion  
-✅ Temperature Conversion  
-✅ Area Conversion  
-✅ Volume Conversion  
-✅ Material Design UI  
-✅ Dark Mode Support  
-✅ Conversion History  
-✅ Fast and Accurate Calculations  
-✅ User-Friendly Interface
+**https://mangurajubhukya-cmyk.github.io/Unit-Converter-/**
 
-## 🛠️ Technologies Used
+The site is a progressive web app: open it in a modern browser and use **Install app** (or your browser's install option) to add it to your home screen. After the first visit, conversion features work offline. Conversion history, theme preference and custom units are stored locally in your browser.
 
-- Java
-- Android Studio
-- XML
-- Material Design Components
-- RecyclerView
-- SharedPreferences
-- Android Jetpack Libraries
+### Website features
 
----
+- Length, mass, temperature, volume, speed, data size, area, time and pressure
+- Instant conversion, unit swap, copy result and recent history
+- Custom linear units, dark theme and responsive/mobile layout
+- Offline support with no account, analytics or third-party conversion service
 
-## 📂 Project Structure
+## Android app
 
-```
-app/
-├── java/
-│   ├── activities/
-│   ├── adapters/
-│   ├── models/
-│   └── utils/
-├── res/
-│   ├── layout/
-│   ├── drawable/
-│   ├── values/
-│   └── mipmap/
-└── AndroidManifest.xml
-```
-README.md
-LICENSE
-.gitignore
-screenshots/
-├── splash.png
-├── home.png
-├── converter.png
-├── darkmode.png
-└── history.png
----
+Open this repository in Android Studio, set the Gradle JDK to 11, allow Gradle sync and run the `app` configuration on an emulator or Android device. Requirements: JDK 11 and Android SDK 31. The minimum supported Android version is API 21.
 
-## ⚙️ Installation
+Every push that changes Android project files builds a debug APK in GitHub Actions. Download it from the successful **Android build** workflow run's artifacts as `unit-converter-debug-apk`. A debug APK is intended for testing and is not a Play Store release.
 
-### Clone Repository
+## Development
+
+Run the website conversion tests with Node.js 18 or later:
 
 ```bash
-git clone https://github.com/mangurajubhukya-cmyk/Unit-Converter-.git
+node --test website/converter.test.js
 ```
 
-### Open in Android Studio
+The website is a static site in `website/`; GitHub Actions tests and deploys it to GitHub Pages whenever those files change on `main`. To deploy it elsewhere, publish the contents of that directory as the site root.
 
-1. Open Android Studio
-2. Select **Open Existing Project**
-3. Choose the cloned project folder
-4. Sync Gradle
-5. Run the application
+## Privacy
 
----
+Conversions are calculated on your device. The website stores only custom units, display preference and recent conversions in browser local storage. The Android app keeps custom units and history on-device using SharedPreferences. There is no account, backend, or analytics service.
 
-## 📋 Requirements
+## License
 
-- Android Studio Hedgehog or later
-- JDK 17+
-- Android SDK 24+
-- Gradle 8+
-
----
-
-## 🎯 Future Enhancements
-
-- Currency Converter
-- Scientific Calculator
-- Offline Unit Database
-- Voice Input
-- Multi-language Support
-- Cloud Backup
-- Widget Support
-
----
-
-## 📊 Internship Project
-
-This project was developed as part of the **Oasis Infobyte Android Development Internship**.
-
----
-
-## 👨‍💻 Developer
-
-**Bhukya Mangu Raju**
-
-B.Tech Computer Science Engineering
-
-### Skills
-- Java
-- Python
-- Android Development
-- Cloud Computing
-- Git & GitHub
-
-GitHub:
-https://github.com/mangurajubhukya-cmyk
-
----
-
-## ⭐ Support
-
-If you like this project:
-
-⭐ Star this repository
-
-🍴 Fork this repository
-
-📢 Share it with others
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
-This is the Unit Converter Android application created for the Oasis Infobyte internship project. It supports conversions for Length, Mass, Temperature, Volume, Speed, Data Size, Area, Time, and Pressure. It also supports custom linear units, swap, history, and copy-result features.
-
-How to run:
-1. Open this folder in Android Studio.
-2. Let Gradle sync (Android Studio will download required SDK components).
-3. Run on an emulator or connected device (minSdkVersion 21).
-
-Features:
-- Length, Mass, Temperature, Volume, Speed, Data Size, Area, Time, Pressure conversions
-- Add custom linear units (persisted locally)
-- Swap from/to units
-- Conversion history (persisted locally)
-- Tap result to copy
-
-License: MIT
+MIT. See [LICENSE](LICENSE).

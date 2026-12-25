@@ -1,0 +1,18 @@
+{
+  "name": "Unitwise Unit Converter",
+  "short_name": "Unitwise",
+  "description": "A fast, private unit converter that works offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8fb",
+  "theme_color": "#101b2d",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

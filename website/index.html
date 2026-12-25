@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101b2d">
+    <meta name="description" content="A fast, private unit converter for length, mass, temperature, volume, speed, data, area, time and pressure. Works offline.">
+    <title>Unit Converter — Convert with confidence</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./converter.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Unit Converter home">
+        <span class="brand-mark" aria-hidden="true">u.</span>
+        <span>unit<span class="brand-light">wise</span></span>
+      </a>
+      <nav class="top-actions" aria-label="Preferences">
+        <button id="install-button" class="text-button" type="button" hidden>Install app</button>
+        <button id="theme-button" class="icon-button" type="button" aria-label="Switch to dark theme" title="Toggle theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.1A8.5 8.5 0 0 1 8.9 3.6 8.5 8.5 0 1 0 20.4 15.1Z"/></svg>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow"><span class="live-dot"></span> YOUR EVERYDAY CONVERSION TOOL</div>
+        <h1>Make every unit<br><span>make sense.</span></h1>
+        <p>Quick, accurate conversions. No sign-up, no tracking — and it works offline.</p>
+      </section>
+
+      <section class="converter-card" aria-labelledby="converter-title">
+        <div class="card-topline">
+          <div>
+            <p class="section-label">CONVERTER</p>
+            <h2 id="converter-title">Convert units</h2>
+          </div>
+          <div class="converter-actions">
+            <button id="add-unit-button" class="text-button" type="button">+ Add unit</button>
+            <label class="category-wrap">
+              <span class="visually-hidden">Unit category</span>
+              <select id="category" aria-label="Unit category"></select>
+            </label>
+          </div>
+        </div>
+
+        <div class="conversion-grid">
+          <label class="unit-panel">
+            <span class="field-label">FROM</span>
+            <input id="value" class="value-input" type="number" inputmode="decimal" step="any" value="1" aria-label="Value to convert">
+            <select id="from-unit" class="unit-select" aria-label="Convert from"></select>
+          </label>
+          <button id="swap-button" class="swap-button" type="button" aria-label="Swap units" title="Swap units">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h13m0 0-4-4m4 4-4 4M17 17H4m0 0 4 4m-4-4 4-4"/></svg>
+          </button>
+          <label class="unit-panel result-panel">
+            <span class="field-label">TO</span>
+            <output id="result" class="value-output" for="value">—</output>
+            <select id="to-unit" class="unit-select" aria-label="Convert to"></select>
+          </label>
+        </div>
+
+        <div class="result-footer">
+          <p id="result-summary" aria-live="polite">Enter a value to see your result.</p>
+          <button id="copy-button" class="copy-button" type="button" aria-label="Copy conversion result" title="Copy result">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+            <span id="copy-label">Copy</span>
+          </button>
+        </div>
+        <p id="error-message" class="error-message" role="alert"></p>
+      </section>
+
+      <section class="below-grid">
+        <section class="info-card" aria-labelledby="popular-title">
+          <div class="section-heading">
+            <div><p class="section-label">GET STARTED</p><h2 id="popular-title">Popular conversions</h2></div>
+          </div>
+          <div id="popular-list" class="popular-list"></div>
+        </section>
+        <section class="info-card history-card" aria-labelledby="history-title">
+          <div class="section-heading">
+            <div><p class="section-label">JUST FOR YOU</p><h2 id="history-title">Recent conversions</h2></div>
+            <button id="clear-history" class="text-button" type="button">Clear</button>
+          </div>
+          <ul id="history-list" class="history-list"></ul>
+        </section>
+      </section>
+
+      <dialog id="custom-unit-dialog" class="custom-dialog">
+        <form id="custom-unit-form">
+          <div class="section-heading">
+            <div><p class="section-label">MAKE IT YOURS</p><h2>Add a custom unit</h2></div>
+            <button id="close-dialog" class="icon-button dialog-close" type="button" aria-label="Close dialog">×</button>
+          </div>
+          <p id="custom-unit-base" class="dialog-help"></p>
+          <label class="dialog-field">Unit name<input id="custom-unit-name" maxlength="32" required placeholder="Furlong"></label>
+          <label class="dialog-field">Symbol<input id="custom-unit-symbol" maxlength="12" required placeholder="fur"></label>
+          <label class="dialog-field">Factor to base unit<input id="custom-unit-factor" type="number" min="0" step="any" required placeholder="201.168"></label>
+          <p id="custom-unit-error" class="error-message" role="alert"></p>
+          <button class="dialog-submit" type="submit">Save custom unit</button>
+        </form>
+      </dialog>
+
+      <section class="trust-row" aria-label="App benefits">
+        <div class="trust-item"><span class="trust-icon">↯</span><span><strong>Instant results</strong><small>Converts as you type</small></span></div>
+        <div class="trust-item"><span class="trust-icon">◉</span><span><strong>Private by design</strong><small>Your history stays on your device</small></span></div>
+        <div class="trust-item"><span class="trust-icon">⌁</span><span><strong>Works offline</strong><small>Install it and convert anywhere</small></span></div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="footer-brand" href="./">unitwise</a>
+      <span>Free, private and made for everyday conversions.</span>
+      <a href="https://github.com/mangurajubhukya-cmyk/Unit-Converter-" target="_blank" rel="noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+    </footer>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
+      }
+    </script>
+  </body>
+</html>

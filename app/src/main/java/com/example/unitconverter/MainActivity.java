@@ -109,31 +109,31 @@ public class MainActivity extends AppCompatActivity {
         lengthUnits.put("Inch (in)", 0.0254);
         lengthUnits.put("Foot (ft)", 0.3048);
         lengthUnits.put("Yard (yd)", 0.9144);
-        lengthUnits.put("Mile (mi)", 1609.34);
+        lengthUnits.put("Mile (mi)", 1609.344);
 
         // Mass units -> factor to kilogram
         massUnits.put("Milligram (mg)", 0.000001);
         massUnits.put("Gram (g)", 0.001);
         massUnits.put("Kilogram (kg)", 1.0);
         massUnits.put("Tonne (t)", 1000.0);
-        massUnits.put("Ounce (oz)", 0.0283495);
-        massUnits.put("Pound (lb)", 0.453592);
+        massUnits.put("Ounce (oz)", 0.028349523125);
+        massUnits.put("Pound (lb)", 0.45359237);
 
         // Volume units -> factor to liter
         volumeUnits.put("Milliliter (mL)", 0.001);
         volumeUnits.put("Liter (L)", 1.0);
         volumeUnits.put("Cubic meter (m³)", 1000.0);
-        volumeUnits.put("Teaspoon (tsp)", 0.00492892);
-        volumeUnits.put("Tablespoon (tbsp)", 0.0147868);
-        volumeUnits.put("Fluid ounce (fl oz)", 0.0295735);
-        volumeUnits.put("Cup (US)", 0.236588);
-        volumeUnits.put("Pint (pt)", 0.473176);
-        volumeUnits.put("Quart (qt)", 0.946353);
-        volumeUnits.put("Gallon (gal)", 3.78541);
+        volumeUnits.put("Teaspoon (tsp)", 0.00492892159375);
+        volumeUnits.put("Tablespoon (tbsp)", 0.01478676478125);
+        volumeUnits.put("Fluid ounce (fl oz)", 0.0295735295625);
+        volumeUnits.put("Cup (US)", 0.2365882365);
+        volumeUnits.put("Pint (pt)", 0.473176473);
+        volumeUnits.put("Quart (qt)", 0.946352946);
+        volumeUnits.put("Gallon (gal)", 3.785411784);
 
         // Speed units -> factor to meters per second
         speedUnits.put("Meter/second (m/s)", 1.0);
-        speedUnits.put("Kilometer/hour (km/h)", 0.2777777778);
+        speedUnits.put("Kilometer/hour (km/h)", 1.0 / 3.6);
         speedUnits.put("Mile/hour (mph)", 0.44704);
         speedUnits.put("Knot (kt)", 0.5144444444);
         speedUnits.put("Foot/second (ft/s)", 0.3048);
@@ -238,6 +238,10 @@ public class MainActivity extends AppCompatActivity {
         try {
             inputValue = Double.parseDouble(inputStr);
         } catch (NumberFormatException e) {
+            Toast.makeText(this, getString(R.string.invalid_number), Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (Double.isNaN(inputValue) || Double.isInfinite(inputValue)) {
             Toast.makeText(this, getString(R.string.invalid_number), Toast.LENGTH_SHORT).show();
             return;
         }
@@ -378,6 +382,9 @@ public class MainActivity extends AppCompatActivity {
             default:
                 throw new IllegalArgumentException("Unsupported temperature unit");
         }
+        if (celsius < -273.15) {
+            throw new IllegalArgumentException("Temperature cannot be below absolute zero");
+        }
 
         // Convert Celsius to target
         switch (to) {
@@ -464,28 +471,28 @@ public class MainActivity extends AppCompatActivity {
             map.put("Inch (in)", 0.0254);
             map.put("Foot (ft)", 0.3048);
             map.put("Yard (yd)", 0.9144);
-            map.put("Mile (mi)", 1609.34);
+            map.put("Mile (mi)", 1609.344);
         } else if (category.equals("Mass")) {
             map.put("Milligram (mg)", 0.000001);
             map.put("Gram (g)", 0.001);
             map.put("Kilogram (kg)", 1.0);
             map.put("Tonne (t)", 1000.0);
-            map.put("Ounce (oz)", 0.0283495);
-            map.put("Pound (lb)", 0.453592);
+            map.put("Ounce (oz)", 0.028349523125);
+            map.put("Pound (lb)", 0.45359237);
         } else if (category.equals("Volume")) {
             map.put("Milliliter (mL)", 0.001);
             map.put("Liter (L)", 1.0);
             map.put("Cubic meter (m³)", 1000.0);
-            map.put("Teaspoon (tsp)", 0.00492892);
-            map.put("Tablespoon (tbsp)", 0.0147868);
-            map.put("Fluid ounce (fl oz)", 0.0295735);
-            map.put("Cup (US)", 0.236588);
-            map.put("Pint (pt)", 0.473176);
-            map.put("Quart (qt)", 0.946353);
-            map.put("Gallon (gal)", 3.78541);
+            map.put("Teaspoon (tsp)", 0.00492892159375);
+            map.put("Tablespoon (tbsp)", 0.01478676478125);
+            map.put("Fluid ounce (fl oz)", 0.0295735295625);
+            map.put("Cup (US)", 0.2365882365);
+            map.put("Pint (pt)", 0.473176473);
+            map.put("Quart (qt)", 0.946352946);
+            map.put("Gallon (gal)", 3.785411784);
         } else if (category.equals("Speed")) {
             map.put("Meter/second (m/s)", 1.0);
-            map.put("Kilometer/hour (km/h)", 0.2777777778);
+            map.put("Kilometer/hour (km/h)", 1.0 / 3.6);
             map.put("Mile/hour (mph)", 0.44704);
             map.put("Knot (kt)", 0.5144444444);
             map.put("Foot/second (ft/s)", 0.3048);
@@ -571,8 +578,16 @@ public class MainActivity extends AppCompatActivity {
                         Toast.makeText(this, "Invalid factor", Toast.LENGTH_SHORT).show();
                         return;
                     }
+                    if (Double.isNaN(factor) || Double.isInfinite(factor) || factor <= 0) {
+                        Toast.makeText(this, "Factor must be a positive finite number", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
                     LinkedHashMap<String, Double> map = getUnitMapForCategory(category);
                     if (map == null) return;
+                    if (map.containsKey(name)) {
+                        Toast.makeText(this, "A unit with that name already exists", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
                     map.put(name, factor);
                     saveCustomUnits();
                     // If current category matches, refresh spinners
